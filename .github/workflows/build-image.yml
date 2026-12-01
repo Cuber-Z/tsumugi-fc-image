@@ -1,0 +1,29 @@
+name: build-image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}   # 手动触发
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login to Aliyun ACR
+        uses: docker/login-action@v3
+        with:
+          registry: crpi-nj03aztc65le24ec.cn-hangzhou.personal.cr.aliyuncs.com
+          username: cuber1004
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: Build and push (linux/amd64, GPU + CUDA + models)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./deploy/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: crpi-nj03aztc65le24ec.cn-hangzhou.personal.cr.aliyuncs.com/tsumugi/tsumugi_piano_cover:v3
