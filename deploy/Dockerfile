@@ -9,8 +9,8 @@
 #
 # Run: TSUMUGI_API_TOKEN=<43-128 url-safe chars> PORT=8100 python /app/run_server.py
 
-# ACR GitHub 构建机能拉公共 docker.io 镜像；共绩私有 harbor 拉不到，换官方 python
-FROM docker.io/library/python:3.12-ubuntu22.04
+# 官方 python 3.12（Debian bookworm）；3.12-ubuntu22.04 不是 python 官方 tag
+FROM python:3.12
 
 ARG PIANO_COMMIT=36f50c1d76ac36b11c7c9de701d231649ba17680
 ARG PIANO_TAR_SHA256=67e8139ced8cfac0ca92e936465a9b334de43b5a483ed04f6cae8bc92a7a9ad6
