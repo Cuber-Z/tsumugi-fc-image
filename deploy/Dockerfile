@@ -119,7 +119,7 @@ RUN uv pip install --python "$(which python)" --no-cache \
 # GitHub Actions runs on overseas (US/EU) runners — use huggingface.co directly.
 # huggingface_hub 2.x has an httpx2/zlib bug on Python 3.12, so download via curl.
 # Download all 4 repos in parallel to reduce total download time.
-COPY deploy/tsumugi-gongji/download_models.sh /tmp/download_models.sh
+COPY deploy/download_models.sh /tmp/download_models.sh
 RUN set -eux; \
     export HF_ENDPOINT=https://huggingface.co; \
     mkdir -p /app/models /app/source/tsumugi/checkpoints/soundfonts /app/cache/stem-splitter; \
@@ -144,7 +144,7 @@ RUN python -c "import fastapi, symusic, torch, uvicorn; print(torch.__version__,
     && python -c "import librosa, pretty_midi, soundfile, stem_splitter, torch, torchaudio; print('deps ok')"
 
 # --- Server entry point ---------------------------------------------------------------
-COPY deploy/tsumugi-gongji/run_server.py /app/run_server.py
+COPY deploy/run_server.py /app/run_server.py
 ENV HF_HUB_OFFLINE=1 \
     STEM_SPLITTER_CACHE=/app/cache/stem-splitter \
     TSUMUGI_SOUNDFONT_PATH=/app/source/tsumugi/checkpoints/soundfonts/MuseScore_General.sf2 \
