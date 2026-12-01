@@ -137,6 +137,7 @@ RUN set -eux; \
     for file in /app/models/amt/*.pth; do ln -sfn "$(realpath "$file")" "/app/source/tsumugi/checkpoints/$(basename "$file")"; done; \
     ln -sfn "$(realpath /app/models/stem/stem_splitter.pt)" /app/source/tsumugi/checkpoints/stem_splitter.pt; \
     ln -sfn "$(realpath /app/models/stem/stem_splitter.pt)" /app/cache/stem-splitter/stem_splitter.pt; \
+    mkdir -p /app/source/tsumugi/anime-song; \
     ln -sfn "$(realpath /app/models/sheetsage)" /app/source/tsumugi/anime-song/SheetSage2-Refined
 
 # --- Import sanity check (CPU-side; CUDA is asserted at runtime, not build time) ----
